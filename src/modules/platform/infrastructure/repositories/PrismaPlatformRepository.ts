@@ -54,6 +54,8 @@ export class PrismaPlatformRepository implements IPlatformRepository {
       total_students: students,
       total_teachers: teachers.length,
       total_parents: parents.length,
+      total_directors: 0,
+      total_specialists: 0,
       recent_audit_events: auditLogs.map((log) => ({
         id: log.id,
         institution_id: log.institutionId,
@@ -62,6 +64,7 @@ export class PrismaPlatformRepository implements IPlatformRepository {
         action: log.action,
         created_at: log.createdAt.toISOString(),
       })),
+      last_logins: { director: null, teacher: null, specialist: null },
     };
   }
 
@@ -75,6 +78,7 @@ export class PrismaPlatformRepository implements IPlatformRepository {
         nit: true,
         email: true,
         phone: true,
+        logoUrl: true,
         status: true,
         createdAt: true,
         _count: {
@@ -92,6 +96,7 @@ export class PrismaPlatformRepository implements IPlatformRepository {
       nit: row.nit,
       email: row.email,
       phone: row.phone,
+      logo_url: row.logoUrl,
       status: row.status,
       student_count: row._count.students,
       teacher_count: row._count.groupTeachers,
@@ -111,6 +116,7 @@ export class PrismaInstitutionAdminRepository implements IInstitutionAdminReposi
         nit: input.nit,
         email: input.email,
         phone: input.phone,
+        logoUrl: input.logoUrl,
         status: input.status ?? 'trial',
         createdBy: input.createdBy,
       },
@@ -120,6 +126,7 @@ export class PrismaInstitutionAdminRepository implements IInstitutionAdminReposi
         nit: true,
         email: true,
         phone: true,
+        logoUrl: true,
         status: true,
         createdAt: true,
       },
@@ -131,6 +138,7 @@ export class PrismaInstitutionAdminRepository implements IInstitutionAdminReposi
       nit: row.nit,
       email: row.email,
       phone: row.phone,
+      logo_url: row.logoUrl,
       status: row.status,
       student_count: 0,
       teacher_count: 0,
@@ -148,6 +156,7 @@ export class PrismaInstitutionAdminRepository implements IInstitutionAdminReposi
         nit: true,
         email: true,
         phone: true,
+        logoUrl: true,
         status: true,
         createdAt: true,
         _count: {
@@ -165,6 +174,7 @@ export class PrismaInstitutionAdminRepository implements IInstitutionAdminReposi
       nit: row.nit,
       email: row.email,
       phone: row.phone,
+      logo_url: row.logoUrl,
       status: row.status,
       student_count: row._count.students,
       teacher_count: row._count.groupTeachers,
@@ -181,6 +191,7 @@ export class PrismaInstitutionAdminRepository implements IInstitutionAdminReposi
         nit: true,
         email: true,
         phone: true,
+        logoUrl: true,
         status: true,
         createdAt: true,
         _count: {
@@ -200,6 +211,7 @@ export class PrismaInstitutionAdminRepository implements IInstitutionAdminReposi
       nit: row.nit,
       email: row.email,
       phone: row.phone,
+      logo_url: row.logoUrl,
       status: row.status,
       student_count: row._count.students,
       teacher_count: row._count.groupTeachers,

@@ -46,12 +46,23 @@ export class AdminController {
         nit: z.string().optional(),
         email: z.string().email().optional(),
         phone: z.string().optional(),
+        logo_url: z.string().url().optional(),
         status: z.enum(['active', 'suspended', 'trial']).optional(),
       });
       const validation = schema.safeParse(req.body);
       if (!validation.success) throw new ValidationError('Validation error', validation.error.format());
 
-      const data = await this.createInstitutionUseCase.execute(validation.data, req.user!.userId);
+      const data = await this.createInstitutionUseCase.execute(
+        {
+          name: validation.data.name,
+          nit: validation.data.nit,
+          email: validation.data.email,
+          phone: validation.data.phone,
+          logoUrl: validation.data.logo_url,
+          status: validation.data.status,
+        },
+        req.user!.userId,
+      );
       res.status(201).json({ success: true, message: 'Institution created', data });
     } catch (error) {
       next(error);

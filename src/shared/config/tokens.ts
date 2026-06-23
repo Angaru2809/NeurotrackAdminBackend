@@ -5,6 +5,7 @@ export const TOKENS = {
   InstitutionAdminRepository: Symbol.for('IInstitutionAdminRepository'),
   MembershipAdminRepository: Symbol.for('IMembershipAdminRepository'),
   SubscriptionRepository: Symbol.for('ISubscriptionRepository'),
+  AuditRepository: Symbol.for('IAuditRepository'),
   PasswordHasher: Symbol.for('IPasswordHasher'),
   TokenService: Symbol.for('ITokenService'),
 };

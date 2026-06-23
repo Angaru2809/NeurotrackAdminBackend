@@ -6,7 +6,23 @@ export interface PlatformDashboard {
   total_students: number;
   total_teachers: number;
   total_parents: number;
+  total_directors: number;
+  total_specialists: number;
   recent_audit_events: AuditEventSummary[];
+  last_logins: {
+    director: LastLoginSummary | null;
+    teacher: LastLoginSummary | null;
+    specialist: LastLoginSummary | null;
+  };
+}
+
+export interface LastLoginSummary {
+  user_id: string;
+  user_name: string;
+  user_role: string;
+  institution_id: string | null;
+  institution_name: string | null;
+  logged_at: string;
 }
 
 export interface AuditEventSummary {
@@ -24,6 +40,7 @@ export interface InstitutionSummary {
   nit: string | null;
   email: string | null;
   phone: string | null;
+  logo_url: string | null;
   status: string;
   student_count: number;
   teacher_count: number;
@@ -35,6 +52,7 @@ export interface CreateInstitutionInput {
   nit?: string;
   email?: string;
   phone?: string;
+  logoUrl?: string;
   status?: string;
   createdBy?: string;
 }
